@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>老師題庫 · QuizArena</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/teacher">Quiz<span>Arena</span> <small style="color:var(--muted);font-weight:600">老師題庫</small></a>
+    <span class="saved-flag" id="savedFlag">✓ 已自動儲存</span>
+    <a class="btn btn-sm btn-ghost" href="/" target="_blank">學生加入頁 ↗</a>
+  </div>
+</div>
+
+<!-- 題庫列表 -->
+<div class="wrap" id="library">
+  <div class="page-head">
+    <h1>我的題組</h1>
+    <button class="btn" data-act="importJson">📥 匯入檔案</button>
+    <button class="btn" data-act="exportAll">💾 備份全部</button>
+    <button class="btn" data-act="sample">✨ 範例題組</button>
+    <button class="btn btn-primary" data-act="new">＋ 建立題組</button>
+  </div>
+  <p class="hint" style="margin-top:-8px">題組儲存在<b>這台電腦的這個瀏覽器</b>裡。換電腦或清除瀏覽器資料前，記得先「備份全部」匯出檔案。</p>
+  <div class="quiz-grid" id="quizGrid"></div>
+</div>
+
+<!-- 題組編輯器 -->
+<div class="wrap hidden" id="editor">
+  <div class="page-head">
+    <button class="btn" data-act="back">← 回題庫</button>
+    <h1 style="font-size:1.3rem">編輯題組（<span id="qCount">0</span> 題）</h1>
+    <button class="btn" data-act="batch">📋 批次貼上題目</button>
+    <button class="btn btn-primary" data-act="playCur">▶ 開始遊戲</button>
+  </div>
+  <div class="editor-head">
+    <input type="text" class="title-input" id="qTitle" placeholder="題組名稱，例如：第三課 光合作用" maxlength="200">
+    <input type="text" id="qDesc" placeholder="說明（選填）：適用年級、單元……" maxlength="300">
+  </div>
+  <div id="qList"></div>
+  <div class="add-bar">
+    <span class="hint" style="align-self:center">新增題目：</span>
+    <button class="btn" data-act="addq" data-type="mc">＋ 選擇題</button>
+    <button class="btn" data-act="addq" data-type="tf">＋ 是非題</button>
+    <button class="btn" data-act="addq" data-type="text">＋ 簡答題</button>
+    <button class="btn" data-act="addq" data-type="poll">＋ 投票題</button>
+  </div>
+</div>
+
+<!-- 開始遊戲：選擇玩法 -->
+<div class="modal-back hidden" id="launchModal">
+  <div class="modal">
+    <h2>選擇玩法：<span id="launchTitle"></span></h2>
+    <div class="mode-grid" id="modeGrid"></div>
+    <div class="settings" id="settingsBox"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close>取消</button>
+      <button class="btn btn-primary btn-lg" id="launchGo">開始 ➜</button>
+    </div>
+  </div>
+</div>
+
+<!-- 批次貼上 -->
+<div class="modal-back hidden" id="batchModal">
+  <div class="modal">
+    <h2>📋 批次貼上題目</h2>
+    <p class="hint" style="margin-top:0">一行一題，欄位用 <b>|</b> 或 <b>Tab</b> 分隔（可以直接從 Excel / Google 試算表複製貼上）。</p>
+    <pre class="format">選擇題：題目 | 選項1 | 選項2 | 選項3 | 選項4 | 正確選項編號（多個用逗號，例如 1,3）
+是非題：題目 | O    （O / X、對 / 錯 都可以）
+簡答題：題目 | =答案1;答案2
+投票題：題目 | 選項1 | 選項2 | 選項3 | ?</pre>
+    <textarea id="batchText" rows="10" placeholder="台灣最高的山是？ | 玉山 | 雪山 | 合歡山 | 阿里山 | 1
+太陽從西邊升起 | X
+「學而時習之」出自哪本書？ | =論語
+你最喜歡哪種上課方式？ | 討論 | 講述 | 實作 | ?"></textarea>
+    <div class="hint" id="batchMsg" style="margin-top:6px"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close>取消</button>
+      <button class="btn btn-primary" id="batchGo">加入題目</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="fileImg" accept="image/*" class="hidden">
+<input type="file" id="fileJson" accept=".json,application/json" class="hidden">
+
+<script src="/js/common.js"></script>
+<script src="/js/teacher.js"></script>
+</body>
+</html>

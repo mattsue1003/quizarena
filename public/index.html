@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QuizArena 課堂互動問答</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+<body class="fun-bg">
+<div class="center-wrap">
+  <div class="logo">Quiz<span>Arena</span></div>
+  <div class="tagline">課堂互動問答平台 · 用手機就能加入</div>
+
+  <form class="join-card" id="joinForm" autocomplete="off">
+    <input id="pin" type="text" inputmode="numeric" maxlength="6" placeholder="遊戲 PIN" required>
+    <button class="btn btn-primary btn-lg" type="submit">加入遊戲 ➜</button>
+  </form>
+
+  <div class="home-links">
+    <a class="btn btn-white" href="/teacher">🧑‍🏫 我是老師：建立題組、開始遊戲</a>
+  </div>
+
+  <div class="feature-row">
+    <div class="feature"><b>⚡ 經典即時賽</b><small>全班同步作答，搶快得分，每題公布排行榜</small></div>
+    <div class="feature"><b>🤝 團隊對抗賽</b><small>自動分隊，以隊伍平均分數一起拚</small></div>
+    <div class="feature"><b>📝 自主作答</b><small>每個人依自己的速度作答，老師即時看進度</small></div>
+    <div class="feature"><b>💰 金幣寶箱賽</b><small>答對開寶箱，可能加倍、偷金幣或交換</small></div>
+  </div>
+</div>
+<script>
+  const pinEl = document.getElementById('pin');
+  pinEl.addEventListener('input', () => { pinEl.value = pinEl.value.replace(/\D/g, ''); });
+  document.getElementById('joinForm').addEventListener('submit', e => {
+    e.preventDefault();
+    location.href = '/play?pin=' + encodeURIComponent(pinEl.value.trim());
+  });
+</script>
+</body>
+</html>
